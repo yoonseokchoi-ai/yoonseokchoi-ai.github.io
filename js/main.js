@@ -121,10 +121,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const typedEl = document.querySelector('.typed-text');
     if (typedEl) {
         const phrases = [
-            'Missing Modality in MRI',
-            'Medical Image Analysis',
-            'Generative Modeling',
-            'Super-Resolution & Reconstruction'
+            'Generative Models',
+            'Super-Resolution & Restoration',
+            'Video Generation',
+            'Multimodal & Vision-Language',
+            'Medical Imaging'
         ];
         let phraseIndex = 0;
         let charIndex = 0;
