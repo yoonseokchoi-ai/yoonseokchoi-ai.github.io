@@ -907,6 +907,24 @@ img {
     letter-spacing: 0.02em;
 }
 
+/* long entries (patents): title spans the row, year on the right */
+.service-row.wide {
+    grid-template-columns: 1fr auto;
+}
+
+.service-row.wide .service-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0;
+}
+
+.service-note {
+    margin-left: 6px;
+    font-weight: 400;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
 .service-years {
     font-size: 0.85rem;
     color: var(--text-secondary);
