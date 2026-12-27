@@ -1,533 +1,915 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Yoonseok Choi, Ph.D. candidate researching generative models for computer vision and medical imaging.">
-    <meta name="author" content="Yoonseok Choi">
-    <meta name="google-site-verification" content="LkrHiygbObVdaVs1sXKKlnrbwoynAnCDzib4pvh3k9Y" />
-    <title>Yoonseok Choi</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yoonseok Choi, Ph.D. candidate at Yonsei University researching generative models for computer vision and medical imaging.">
+  <meta name="author" content="Yoonseok Choi">
+  <meta name="google-site-verification" content="LkrHiygbObVdaVs1sXKKlnrbwoynAnCDzib4pvh3k9Y" />
+  <title>Yoonseok Choi</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Google Sans is served from Google's own CDN; DM Sans stays as the fallback if that ever breaks -->
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    // apply the saved theme before first paint (no flash)
+    (function () {
+      var t = localStorage.getItem('yc-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    /* ============ tokens (typography & palette follow the reference format) ============ */
+    :root {
+      --font-body: "Google Sans", "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --paper: #ffffff;
+      --paper-raised: #fafafa;
+      --ink: #1c1b1a;
+      --ink-soft: #403e39;
+      --ink-faint: #787d87;
+      --rule: #e4e7ec;
+      --accent: #1f4e79;
+      --brass: #475569;
+      --banner-bg: color-mix(in srgb, var(--brass) 5%, var(--paper));
+      --banner-border: color-mix(in srgb, var(--brass) 24%, var(--rule));
+      --highlight: #a23b2a;
+      --focus: #475569;
+    }
+    :root[data-theme="dark"] {
+      --paper: #17181a;
+      --paper-raised: #1e2022;
+      --ink: #ece9e2;
+      --ink-soft: #d4d0c5;
+      --ink-faint: #8a8f99;
+      --rule: #2e323a;
+      --accent: #8fb6e3;
+      --brass: #94a3b8;
+      --banner-bg: color-mix(in srgb, var(--brass) 10%, var(--paper));
+      --banner-border: color-mix(in srgb, var(--brass) 32%, var(--rule));
+      --highlight: #f07b73;
+      --focus: #94a3b8;
+    }
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="./css/academic.css?v=20261211b">
+    html { font-size: 16px; }
+    * { box-sizing: border-box; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem 6rem;
+      display: grid;
+      grid-template-columns: 272px minmax(0, 820px);
+      justify-content: center;
+      gap: 4rem;
+      align-items: start;
+    }
+    .content { min-width: 0; }
+
+    /* ---------- sidebar ---------- */
+    .sidebar {
+      position: sticky;
+      top: 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+    .avatar {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%;
+      flex: none;
+      border: 1px solid color-mix(in srgb, var(--brass) 25%, var(--rule));
+      box-shadow: 0 0 0 4px var(--paper), 0 0 0 5.5px var(--brass);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .side-name {
+      font-size: 1.38rem;
+      font-weight: 500;
+      margin: 0;
+      color: var(--ink);
+      letter-spacing: 0.005em;
+    }
+    .side-email {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: 0.25rem;
+    }
+    .side-email:hover, .side-email:focus-visible { text-decoration: underline; }
+    .side-role {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.58;
+    }
+    .side-role-primary {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.86rem;
+      margin-bottom: 0.18rem;
+    }
+    .side-role a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); }
+    .side-role a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .side-role-sub { display: block; font-size: 0.79rem; color: var(--ink-faint); margin-top: 0.2rem; }
+
+    .typed-line {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-faint);
+      min-height: 1.5em;
+    }
+    .typed { color: var(--accent); font-weight: 500; }
+    .caret { display: inline-block; width: 1px; height: 0.95em; background: var(--accent); margin-left: 2px; vertical-align: -1px; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .side-nav, .side-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+      margin: 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+    }
+    .side-nav { font-size: 0.86rem; }
+    .side-nav a { color: var(--ink-soft); text-decoration: none; }
+    .side-nav a:hover, .side-nav a:focus-visible { color: var(--accent); }
+    .side-nav a.active { color: var(--accent); font-weight: 600; }
+    .side-links {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .side-links a { color: var(--accent); text-decoration: none; }
+    .side-links a:hover, .side-links a:focus-visible { text-decoration: underline; }
+
+    section { scroll-margin-top: 2rem; margin-bottom: 3.25rem; }
+
+    /* ---------- theme toggle ---------- */
+    .theme-toggle {
+      position: fixed;
+      top: 1.4rem;
+      right: 1.4rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      border: 1px solid var(--rule);
+      background: var(--paper-raised);
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 20;
+      padding: 0;
+    }
+    .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+    .theme-toggle .fa-moon { display: none; }
+    :root[data-theme="dark"] .theme-toggle .fa-sun { display: none; }
+    :root[data-theme="dark"] .theme-toggle .fa-moon { display: inline; }
+
+    /* ---------- section rhythm ---------- */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 0 0 1.2rem;
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--brass);
+    }
+    h2.section-title {
+      font-weight: 500;
+      font-size: 1.16rem;
+      letter-spacing: 0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+    .section-note {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .section-controls {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+    }
+    .ctrl-btn {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      padding: 2px 7px;
+      font: inherit;
+      color: var(--ink-faint);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .ctrl-btn:hover { color: var(--ink); }
+    .ctrl-btn.active {
+      color: var(--ink);
+      border-color: var(--rule);
+      background: var(--paper-raised);
+    }
+
+    p.lede { margin: 0; color: var(--ink); font-size: 0.97rem; }
+    p.lede + p.lede { margin-top: 0.85rem; }
+    p.lede a, .news-item a, .xp-desc a { color: var(--accent); text-decoration: none; }
+    p.lede a:hover, .news-item a:hover, .xp-desc a:hover { text-decoration: underline; }
+
+    .interests-line { margin-top: 1rem; color: var(--ink-soft); font-size: 0.9rem; }
+    .interests-line strong { color: var(--ink); font-weight: 600; }
+
+    .open-banner {
+      margin-top: 1.15rem;
+      padding: 0.72rem 1.05rem;
+      border: 1px solid var(--banner-border);
+      border-radius: 6px;
+      background: var(--banner-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.91rem;
+      color: var(--ink);
+    }
+    .open-banner-text { display: inline-flex; align-items: center; gap: 0.55rem; }
+    .open-dot { width: 7px; height: 7px; border-radius: 50%; background: #2e9d5b; flex: none;
+      box-shadow: 0 0 0 0 rgba(46, 157, 91, 0.45); animation: pulse 2.6s ease-out infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 6px rgba(46, 157, 91, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 157, 91, 0); } }
+    @media (prefers-reduced-motion: reduce) { .open-dot { animation: none; } }
+    .open-banner-cta {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .open-banner-cta:hover { text-decoration: underline; }
+
+    /* ---------- news ---------- */
+    .news-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.65rem; }
+    .news-item {
+      display: grid;
+      grid-template-columns: 5.2rem 1fr;
+      gap: 0.9rem;
+      font-size: 0.92rem;
+      align-items: baseline;
+    }
+    .news-item.extra-news { display: none; }
+    .news-list.expanded .news-item.extra-news { display: grid; }
+    .news-date {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      color: var(--ink-faint);
+      font-variant-numeric: tabular-nums;
+    }
+    .news-tag {
+      display: inline-block;
+      margin-right: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brass);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 1px 6px;
+      vertical-align: middle;
+    }
+    .news-tag.hot { color: var(--highlight); border-color: color-mix(in srgb, var(--highlight) 35%, var(--rule)); }
+    .hl { color: var(--highlight); font-weight: 600; }
+    .news-more-btn {
+      margin-top: 0.85rem;
+      margin-left: 6.1rem;
+      background: none;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 3px 10px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      cursor: pointer;
+    }
+    .news-more-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ---------- experience ---------- */
+    .xp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.35rem; }
+    .xp-item { display: flex; align-items: center; gap: 1.25rem; }
+    .xp-logo {
+      flex: none;
+      width: 64px;
+      height: 64px;
+      border-radius: 13px;
+      background: #ffffff;
+      border: 1px solid var(--rule);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      transition: box-shadow 0.2s ease;
+    }
+    .xp-item:hover .xp-logo { box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07); }
+    .xp-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+    .xp-main { flex: 1; min-width: 0; }
+    .xp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+    .xp-org { margin: 0; font-size: 1.01rem; font-weight: 600; color: var(--ink); letter-spacing: -0.005em; }
+    .xp-team { font-weight: 400; color: var(--ink-faint); font-size: 0.92rem; }
+    .xp-date {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      color: var(--ink-faint);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .xp-role { margin: 0.12rem 0 0; font-size: 0.91rem; color: var(--ink-soft); }
+    .xp-desc { margin: 0.16rem 0 0; font-size: 0.85rem; color: var(--ink-faint); line-height: 1.5; }
+
+    /* ---------- publications ---------- */
+    .pub-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.45rem; }
+    .pub {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 0.85rem;
+      align-items: start;
+    }
+    .pub.hidden { display: none; }
+    .pub { border-radius: 8px; padding: 0.55rem 0.65rem; margin: 0 -0.65rem; transition: background-color 0.15s ease; }
+    .pub:hover { background: var(--paper-raised); }
+    .pub-list.show-figures .pub {
+      grid-template-columns: 2.3rem 154px 1fr;
+      gap: 0.9rem;
+    }
+    .pub-key {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--brass);
+      padding-top: 0.16rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .pub-thumb {
+      display: none;
+      width: 154px;
+      height: 98px;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+      background: #ffffff;
+      padding: 4px;
+      overflow: hidden;
+    }
+    .pub-list.show-figures .pub-thumb { display: flex; align-items: center; justify-content: center; }
+    .pub-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .pub-thumb--placeholder {
+      background: var(--paper-raised);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ink-faint);
+      text-align: center;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      padding: 8px;
+      flex-direction: column;
+    }
+    .pub-title {
+      margin: 0 0 0.22rem;
+      font-size: 0.99rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.42;
+    }
+    .pub-title a { color: var(--ink); text-decoration: none; }
+    .pub-title a:hover { color: var(--accent); text-decoration: underline; }
+    .pub-meta { margin: 0; font-size: 0.87rem; color: var(--ink-soft); line-height: 1.5; }
+    .pub-me { color: var(--ink); font-weight: 600; }
+    .pub-note { margin: 0.2rem 0 0; font-size: 0.81rem; color: var(--ink-faint); }
+    .pub-links {
+      margin: 0.4rem 0 0;
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.5rem;
+    }
+    .pub-venue-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brass);
+      border: 1px solid color-mix(in srgb, var(--brass) 28%, var(--rule));
+      border-radius: 3px;
+      padding: 1px 7px;
+      white-space: nowrap;
+    }
+    .pub-honor-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      color: var(--highlight);
+      border: 1px solid rgba(184, 50, 42, 0.35);
+      border-radius: 3px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+    .pub-links a { color: var(--accent); text-decoration: none; }
+    .pub-links a:hover, .pub-links a:focus-visible { text-decoration: underline; }
+    .pub-link-sep { color: var(--rule); }
+
+    /* ---------- compact lists (activities) ---------- */
+    .subhead {
+      margin: 1.4rem 0 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .subhead:first-of-type { margin-top: 0; }
+    .rows { display: flex; flex-direction: column; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: baseline;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+    .row:first-child { border-top: 1px solid var(--rule); }
+    .row-sub { color: var(--ink-faint); font-size: 0.8rem; margin-left: 0.4rem; }
+    .row-date {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      color: var(--ink-faint);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ---------- awards ---------- */
+    .awards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.8rem; }
+    .awards li { display: flex; align-items: center; gap: 1rem; font-size: 0.92rem; }
+    .award-logo {
+      flex: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--rule);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px;
+    }
+    .award-logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .award-logo .fa-trophy { color: #c9a227; font-size: 1rem; }
+    .a-main { flex: 1; min-width: 0; color: var(--ink-soft); }
+    .a-name { font-weight: 600; color: var(--ink); }
+    .a-detail { color: var(--ink-faint); font-size: 0.85rem; }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* hairline reading-progress bar */
+    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--accent); z-index: 30; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 860px) {
+      .shell {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+        padding: 3.25rem 1.25rem 4rem;
+        gap: 2.75rem;
+      }
+      .sidebar {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.5rem;
+      }
+      .avatar { width: 88px; height: 88px; }
+      .side-id { flex: 1; min-width: 190px; }
+      .side-nav, .side-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+        padding-top: 0.9rem;
+        gap: 0.75rem 1.15rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .news-item, .pub, .pub-list.show-figures .pub { grid-template-columns: 1fr; gap: 0.35rem; }
+      .pub-key { display: none; }
+      .pub-thumb, .pub-list.show-figures .pub-thumb { width: 100%; height: 150px; }
+      .news-more-btn { margin-left: 0; }
+      .section-controls { margin-left: 0; width: 100%; }
+      .xp-item { align-items: flex-start; gap: 0.95rem; }
+      .xp-logo { width: 52px; height: 52px; border-radius: 10px; padding: 8px; }
+    }
+  </style>
 </head>
-
 <body>
+  <div class="progress" aria-hidden="true"></div>
+  <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-sun"></i><i class="fas fa-moon"></i></button>
 
-    <!-- Scroll Progress -->
-    <div class="scroll-progress"></div>
+  <div class="shell">
 
-    <!-- Mobile Header -->
-    <div class="mobile-header">
-        <a href="#" class="logo">YC.</a>
-        <div class="mobile-header-right">
-            <button class="theme-toggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
-            <button class="hamburger" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+    <!-- ============ sidebar ============ -->
+    <aside class="sidebar">
+      <img class="avatar" src="./authors/admin/profile_cvpr.jpg" alt="Yoonseok Choi">
+      <div class="side-id">
+        <h1 class="side-name">Yoonseok Choi</h1>
+        <a class="side-email" href="mailto:yoonseokchoi@yonsei.ac.kr">yoonseokchoi@yonsei.ac.kr</a>
+      </div>
+      <p class="side-role">
+        <span class="side-role-primary">Ph.D. Candidate</span>
+        <a href="https://kimchi.yonsei.ac.kr/default/00/01.php" target="_blank">Medical Imaging AI Lab</a>, Yonsei University
+        <span class="side-role-sub">Seoul, Republic of Korea</span>
+      </p>
+      <p class="typed-line">researching <span class="typed">Generative Models</span><span class="caret"></span></p>
+      <nav class="side-nav">
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#activities">Academic Activities</a>
+        <a href="#awards">Awards &amp; Honors</a>
+      </nav>
+      <div class="side-links">
+        <a href="cv/cv_yoonseokchoi.pdf" target="_blank">cv pdf</a>
+        <a href="https://scholar.google.com/citations?user=Z8jo1ZUAAAAJ" target="_blank">google scholar</a>
+        <a href="https://github.com/yoonseokchoi-ai" target="_blank">github</a>
+        <a href="https://www.linkedin.com/in/yoonseok-choi/" target="_blank">linkedin</a>
+        <a href="https://x.com/yoonseokchoi__" target="_blank">x / twitter</a>
+      </div>
+    </aside>
+
+    <!-- ============ main ============ -->
+    <main class="content">
+
+      <section id="about">
+        <div class="section-head"><span class="section-note">01</span><h2 class="section-title">About</h2></div>
+        <p class="lede">
+          I am a Ph.D. candidate at <a href="https://www.yonsei.ac.kr/" target="_blank">Yonsei University</a>, advised by
+          <a href="https://scholar.google.co.kr/citations?user=zE4cGg0AAAAJ" target="_blank">Prof. Dong-Hyun Kim</a> in the
+          <a href="https://kimchi.yonsei.ac.kr/default/00/01.php" target="_blank">Medical Imaging AI Lab (MILab)</a>.
+          From 2025 to early 2026, I was a visiting researcher at the
+          <a href="https://vllab.ucmerced.edu/" target="_blank">Vision and Learning Lab, UC Merced</a>, hosted by
+          <a href="https://faculty.ucmerced.edu/mhyang/" target="_blank">Prof. Ming-Hsuan Yang</a> (UC Merced &amp; Google DeepMind),
+          and I continue to collaborate with his group.
+        </p>
+        <p class="lede">
+          My research focuses on <b>generative models</b> for computer vision and medical imaging, in particular diffusion and
+          flow-based models that recover missing or degraded visual information while staying <b>faithful to the observed data</b>.
+          Representative work includes <a href="https://yonsei-milab.github.io/tesla-miccai2025-webpage/" target="_blank">TESLA</a>
+          (MICCAI 2025, oral presentation, top 2.2%), test-time super-resolution that needs no high-resolution reference, and
+          <a href="https://yoonseokchoi-ai.github.io/drift-eccv2026/" target="_blank">DRIFT</a> (ECCV 2026), a rectified-flow model
+          that adapts its sampling to the difficulty of the missing information and runs up to 450&times; faster than diffusion baselines.
+        </p>
+        <p class="lede">
+          Beyond medical imaging, I am interested in how the same ideas carry over to general vision: controllable video
+          generation with diffusion transformers (ECCV 2026), vision-language learning for image understanding, and efficient
+          visual representations for on-device AI. I serve as a reviewer for CVPR, ICCV, ECCV, MICCAI, and IJCV.
+        </p>
+        <p class="interests-line">
+          <strong>Interests</strong> — diffusion &amp; flow models, super-resolution &amp; restoration, inverse problems,
+          efficient sampling, video generation, vision-language models, medical imaging.
+        </p>
+        <div class="open-banner">
+          <span class="open-banner-text"><span class="open-dot"></span>Ph.D. expected Aug 2027 &middot; open to research collaborations</span>
+          <a class="open-banner-cta" href="cv/cv_yoonseokchoi.pdf" target="_blank">view cv &rarr;</a>
         </div>
-    </div>
+      </section>
 
-    <div class="page-wrapper">
+      <section id="news">
+        <div class="section-head"><span class="section-note">02</span><h2 class="section-title">News</h2></div>
+        <ul class="news-list" id="news-list">
+          <li class="news-item"><span class="news-date">2026-12</span><span><span class="news-tag hot">Award</span>Received the <span class="hl">President's Award</span> of the National Research Foundation of Korea (BK21 FOUR).</span></li>
+          <li class="news-item"><span class="news-date">2026-12</span><span><span class="news-tag">Accepted</span><b>MIGS</b> accepted to <b>AAAI 2027</b>.</span></li>
+          <li class="news-item"><span class="news-date">2026-08</span><span><span class="news-tag">Project</span>Started a strategic industry-academia project with <b>Samsung Research</b>.</span></li>
+          <li class="news-item"><span class="news-date">2026-06</span><span><span class="news-tag">Accepted</span><b>DRIFT</b> and <b>HALO</b> accepted to <b>ECCV 2026</b>.</span></li>
+          <li class="news-item"><span class="news-date">2025-07</span><span><span class="news-tag hot">Oral</span><b>TESLA</b> selected for an <span class="hl">oral presentation (top 2.2%)</span> at MICCAI 2025.</span></li>
+          <li class="news-item"><span class="news-date">2025-06</span><span><span class="news-tag">Accepted</span><b>TESLA</b> accepted to <b>MICCAI 2025</b>.</span></li>
+          <li class="news-item extra-news"><span class="news-date">2025-01</span><span><span class="news-tag">Visit</span>Visiting researcher at the <b>UC Merced Vision and Learning Lab</b> with Prof. Ming-Hsuan Yang.</span></li>
+          <li class="news-item extra-news"><span class="news-date">2025-01</span><span><span class="news-tag hot">Award</span><b>1st place</b>, Yonsei Junior Convergence Research Group.</span></li>
+          <li class="news-item extra-news"><span class="news-date">2024-11</span><span><span class="news-tag hot">Award</span><span class="hl">Best Trainee Scientific Award (Gold)</span>, poster presentation at ICMRI 2024.</span></li>
+          <li class="news-item extra-news"><span class="news-date">2024-06</span><span><span class="news-tag">Accepted</span>One paper accepted to <b>MICCAI 2024</b>.</span></li>
+          <li class="news-item extra-news"><span class="news-date">2024-02</span><span><span class="news-tag hot">Oral</span>One paper accepted to <b>ISMRM 2024</b> as an oral presentation.</span></li>
+          <li class="news-item extra-news"><span class="news-date">2023-10</span><span><span class="news-tag">Journal</span>One paper accepted to <b>Computer Methods and Programs in Biomedicine</b>.</span></li>
+          <li class="news-item extra-news"><span class="news-date">2023-03</span><span><span class="news-tag">Ph.D.</span>Started my Ph.D. at MILab, Yonsei University.</span></li>
+        </ul>
+        <button class="news-more-btn" id="news-more">Show all 13 updates</button>
+      </section>
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="sidebar-profile">
-                <img src="./authors/admin/profile_cvpr.jpg" alt="Yoonseok Choi" class="profile-img">
-                <h1 class="sidebar-name">Yoonseok Choi</h1>
-                <p class="sidebar-title">Ph.D. Candidate</p>
-                <p class="sidebar-affiliation">MILab, Yonsei University</p>
+      <section id="experience">
+        <div class="section-head"><span class="section-note">03</span><h2 class="section-title">Experience</h2></div>
+        <ul class="xp-list">
+          <li class="xp-item">
+            <div class="xp-logo"><img src="images/logos/samsung.svg" alt="Samsung Research"></div>
+            <div class="xp-main">
+              <div class="xp-head"><h3 class="xp-org">Samsung Research <span class="xp-team">&middot; strategic industry-academia project</span></h3><span class="xp-date">2026-08 &ndash; 2027-08</span></div>
+              <p class="xp-role">Student Researcher, Yonsei University</p>
+              <p class="xp-desc">In collaboration with the Visual Technology Team, Samsung Research.</p>
             </div>
-
-            <p class="sidebar-interests">
-                Researching <span class="typed-text">Generative Models</span>
-            </p>
-
-            <div class="sidebar-social">
-                <a href="https://github.com/yoonseokchoi-ai" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/yoonseok-choi/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="https://x.com/yoonseokchoi__" target="_blank" title="X"><i class="fab fa-x-twitter"></i></a>
-                <a href="mailto:yoonseokchoi@yonsei.ac.kr" title="Email"><i class="fas fa-envelope"></i></a>
-                <button class="theme-toggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+          </li>
+          <li class="xp-item">
+            <div class="xp-logo"><img src="images/logos/ucmerced.png" alt="UC Merced"></div>
+            <div class="xp-main">
+              <div class="xp-head"><h3 class="xp-org">University of California, Merced <span class="xp-team">&middot; Merced, CA</span></h3><span class="xp-date">2025-02 &ndash; 2026-01</span></div>
+              <p class="xp-role">Visiting Researcher, Vision and Learning Lab</p>
+              <p class="xp-desc">Hosted by <a href="https://faculty.ucmerced.edu/mhyang/" target="_blank">Prof. Ming-Hsuan Yang</a> (UC Merced &amp; Google DeepMind).</p>
             </div>
-
-            <div class="sidebar-buttons">
-                <a href="cv/cv_yoonseokchoi.pdf" class="btn btn-primary" target="_blank">
-                    <i class="fas fa-file-alt"></i> Curriculum Vitae
-                </a>
-                <a href="https://scholar.google.com/citations?user=Z8jo1ZUAAAAJ&hl=ko&oi=ao" class="btn btn-outline" target="_blank">
-                    <i class="fas fa-graduation-cap"></i> Google Scholar
-                </a>
+          </li>
+          <li class="xp-item">
+            <div class="xp-logo"><img src="images/logos/yonsei.png" alt="Yonsei University"></div>
+            <div class="xp-main">
+              <div class="xp-head"><h3 class="xp-org">Yonsei University <span class="xp-team">&middot; Seoul</span></h3><span class="xp-date">2021-03 &ndash; present</span></div>
+              <p class="xp-role">Graduate Researcher (M.S. &amp; Ph.D.), Medical Imaging AI Lab</p>
+              <p class="xp-desc">Advised by <a href="https://scholar.google.co.kr/citations?user=zE4cGg0AAAAJ" target="_blank">Prof. Dong-Hyun Kim</a>. Ph.D. expected Aug 2027.</p>
             </div>
-
-            <nav class="sidebar-nav">
-                <a href="#about">About</a>
-                <a href="#news">Latest News</a>
-                <a href="#experience">Experience</a>
-                <a href="#publications">Publications</a>
-                <a href="#activities">Academic Activities</a>
-                <a href="#awards">Awards</a>
-                <a href="#contact">Contact</a>
-            </nav>
-
-            <div class="sidebar-section">
-                <h3 class="sidebar-section-title">Education</h3>
-                <ul class="sidebar-edu-list">
-                    <li class="sidebar-edu-item">
-                        <i class="fas fa-graduation-cap"></i>
-                        <div class="sidebar-edu-info">
-                            <strong>Ph.D. in Electrical and Electronic Engineering</strong>
-                            <span>Yonsei University, Seoul</span>
-                            <div class="edu-years">2023 – 2027 (expected)</div>
-                        </div>
-                    </li>
-                    <li class="sidebar-edu-item">
-                        <i class="fas fa-graduation-cap"></i>
-                        <div class="sidebar-edu-info">
-                            <strong>M.S. in Electrical and Electronic Engineering</strong>
-                            <span>Yonsei University, Seoul</span>
-                            <div class="edu-years">2021 – 2023</div>
-                        </div>
-                    </li>
-                    <li class="sidebar-edu-item">
-                        <i class="fas fa-graduation-cap"></i>
-                        <div class="sidebar-edu-info">
-                            <strong>B.S. in Biomedical Engineering</strong>
-                            <span>Yonsei University, Wonju</span>
-                            <div class="edu-years">2015 – 2021</div>
-                        </div>
-                    </li>
-                </ul>
+          </li>
+          <li class="xp-item">
+            <div class="xp-logo"><img src="images/logos/yonsei.png" alt="Yonsei University"></div>
+            <div class="xp-main">
+              <div class="xp-head"><h3 class="xp-org">Yonsei University <span class="xp-team">&middot; B.S.</span></h3><span class="xp-date">2015-03 &ndash; 2021-02</span></div>
+              <p class="xp-role">B.S. in Biomedical Engineering</p>
+              <p class="xp-desc">Undergraduate research intern at MILab (2020&ndash;2021) and the Biomedical Signal Processing Lab (2019).</p>
             </div>
-        </aside>
+          </li>
+        </ul>
+      </section>
 
-        <!-- Main Content -->
-        <main class="main-content">
+      <section id="publications">
+        <div class="section-head">
+          <span class="section-note">04</span><h2 class="section-title">Publications</h2>
+          <div class="section-controls" role="group" aria-label="Filter publications">
+            <button class="ctrl-btn active" data-filter="all">All (10)</button>
+            <button class="ctrl-btn" data-filter="first">First-authored (4)</button>
+            <span>|</span>
+            <button class="ctrl-btn active" id="fig-toggle" aria-pressed="true">Figures: On</button>
+          </div>
+        </div>
+        <ul class="pub-list show-figures" id="pub-list">
+          <li class="pub" data-type="conf">
+            <span class="pub-key">[10]</span>
+            <div class="pub-thumb"><img src="papers/images/thumbs/migs.jpg" alt="MIGS" loading="lazy"></div>
+            <div>
+              <p class="pub-title">MIGS: Moving-Image-Guided Synthesis for Robust Multi-Sequence MRI Alignment under Acquisition Mismatch and Image Corruptions</p>
+              <p class="pub-meta">Daniel Kim, <span class="pub-me">Yoonseok Choi</span>, Dong-Hyun Kim, and Kanghyun Ryu</p>
+              <p class="pub-links"><span class="pub-venue-badge">AAAI 2027</span></p>
+            </div>
+          </li>
+          <li class="pub" data-type="conf" data-first="1">
+            <span class="pub-key">[9]</span>
+            <div class="pub-thumb"><img src="papers/images/thumbs/drift.jpg" alt="DRIFT" loading="lazy"></div>
+            <div>
+              <p class="pub-title"><a href="https://yoonseokchoi-ai.github.io/drift-eccv2026/" target="_blank">DRIFT: Difficulty-aware Rectified Flows for Through-plane MRI Super-Resolution</a></p>
+              <p class="pub-meta"><span class="pub-me">Yoonseok Choi</span>, Eun-Gyu Ha, Daniel Kim, Mohammed A. Al-masni, Ming-Hsuan Yang, and Dong-Hyun Kim</p>
+              <p class="pub-links"><span class="pub-venue-badge">ECCV 2026</span><a href="https://yoonseokchoi-ai.github.io/drift-eccv2026/" target="_blank">project</a></p>
+            </div>
+          </li>
+          <li class="pub" data-type="conf">
+            <span class="pub-key">[8]</span>
+            <div class="pub-thumb"><img src="papers/images/thumbs/halo.jpg" alt="HALO" loading="lazy"></div>
+            <div>
+              <p class="pub-title"><a href="https://sunyj-hxppy.github.io/halo/" target="_blank">Controlling Motion Transfer in Diffusion Transformers via Attention Heads</a></p>
+              <p class="pub-meta">Sunyoung Jung*, Jiwoo Park*, <span class="pub-me">Yoonseok Choi</span>, Kyobin Choo, Ming-Hsuan Yang, and Seong Jae Hwang</p>
+              <p class="pub-links"><span class="pub-venue-badge">ECCV 2026</span><a href="https://sunyj-hxppy.github.io/halo/" target="_blank">project</a></p>
+            </div>
+          </li>
+          <li class="pub" data-type="conf" data-first="1">
+            <span class="pub-key">[7]</span>
+            <div class="pub-thumb"><img src="papers/images/thumbs/miccai2025.jpg" alt="TESLA" loading="lazy"></div>
+            <div>
+              <p class="pub-title"><a href="https://yonsei-milab.github.io/tesla-miccai2025-webpage/" target="_blank">TESLA: Test-time Reference-free Through-plane Super-resolution for Multi-contrast Brain MRI</a></p>
+              <p class="pub-meta"><span class="pub-me">Yoonseok Choi</span>, Sunyoung Jung, Mohammed A. Al-masni, Ming-Hsuan Yang, and Dong-Hyun Kim</p>
+              <p class="pub-links"><span class="pub-venue-badge">MICCAI 2025</span><span class="pub-honor-badge">Oral &middot; top 2.2%</span><a href="https://papers.miccai.org/miccai-2025/paper/0343_paper.pdf" target="_blank">paper</a><span class="pub-link-sep">&middot;</span><a href="https://yonsei-milab.github.io/tesla-miccai2025-webpage/" target="_blank">project</a></p>
+            </div>
+          </li>
+          <li class="pub" data-type="conf">
+            <span class="pub-key">[6]</span>
+            <div class="pub-thumb"><img src="papers/images/thumbs/miccai2024.jpg" alt="MICCAI 2024" loading="lazy"></div>
+            <div>
+              <p class="pub-title"><a href="https://link.springer.com/chapter/10.1007/978-3-031-72114-4_21" target="_blank">Deformation-Aware Segmentation Network Robust to Motion Artifacts for Brain Tissue Segmentation using Disentanglement Learning</a></p>
+              <p class="pub-meta">Sunyoung Jung, <span class="pub-me">Yoonseok Choi</span>, Mohammed A. Al-masni, Minyoung Jung, and Dong-Hyun Kim</p>
+              <p class="pub-links"><span class="pub-venue-badge">MICCAI 2024</span><a href="https://link.springer.com/chapter/10.1007/978-3-031-72114-4_21" target="_blank">paper</a><span class="pub-link-sep">&middot;</span><a href="https://github.com/SunYJ-hxppy/Multi-Net" target="_blank">code</a></p>
+            </div>
+          </li>
+          <li class="pub" data-type="journal" data-first="1">
+            <span class="pub-key">[5]</span>
+            <div class="pub-thumb"><img src="papers/images/thumbs/cmpb.jpg" alt="CMPB" loading="lazy"></div>
+            <div>
+              <p class="pub-title"><a href="https://www.sciencedirect.com/science/article/pii/S0169260723003097" target="_blank">A Single Stage Knowledge Distillation Network for Brain Tumor Segmentation on Limited MR Image Modalities</a></p>
+              <p class="pub-meta"><span class="pub-me">Yoonseok Choi</span>, Mohammed A. Al-masni, Kyu-Jin Jung, Roh-Eul Yoo, Seong-Yeong Lee, and Dong-Hyun Kim</p>
+              <p class="pub-links"><span class="pub-venue-badge">CMPB 2023</span><a href="https://www.sciencedirect.com/science/article/pii/S0169260723003097" target="_blank">paper</a></p>
+            </div>
+          </li>
+          <li class="pub" data-type="review" data-first="1">
+            <span class="pub-key">[4]</span>
+            <div class="pub-thumb pub-thumb--placeholder">under<br>review</div>
+            <div>
+              <p class="pub-title">Regress What Is Measured, Generate What Is Not: Faithful Arbitrary-Scale Through-Plane MRI Super-Resolution</p>
+              <p class="pub-meta"><span class="pub-me">Yoonseok Choi</span>, Al-Fakih Abdulkhalek, Ming-Hsuan Yang, Changmin Ryu, Daseul Park, Tae Hoon Roh, and Dong-Hyun Kim</p>
+              <p class="pub-links"><span class="pub-venue-badge">Under Review</span></p>
+            </div>
+          </li>
+          <li class="pub" data-type="review">
+            <span class="pub-key">[3]</span>
+            <div class="pub-thumb pub-thumb--placeholder">under<br>review</div>
+            <div>
+              <p class="pub-title">MYLO: An Event-Time World Model of Infant Myelination from Cross-Sectional MRI</p>
+              <p class="pub-meta">Changmin Ryu, <span class="pub-me">Yoonseok Choi</span>, Daniel Kim, Seung Yeon Seo, Na-Young Shin, and Dong-Hyun Kim</p>
+              <p class="pub-links"><span class="pub-venue-badge">Under Review</span></p>
+            </div>
+          </li>
+          <li class="pub" data-type="review">
+            <span class="pub-key">[2]</span>
+            <div class="pub-thumb pub-thumb--placeholder">under<br>review</div>
+            <div>
+              <p class="pub-title">AnGAS: Anatomy-Guided and Appearance-Supervised Learning for Medical Image Segmentation</p>
+              <p class="pub-meta">Eun-Gyu Ha, Hyung Jun Park, Hong-Seon Lee, Soo-Hyun Kim, <span class="pub-me">Yoonseok Choi</span>, and Dong-Hyun Kim</p>
+              <p class="pub-links"><span class="pub-venue-badge">Under Review</span></p>
+            </div>
+          </li>
+          <li class="pub" data-type="review">
+            <span class="pub-key">[1]</span>
+            <div class="pub-thumb pub-thumb--placeholder">under<br>review</div>
+            <div>
+              <p class="pub-title">Parcellation-driven Regional Intensity Statistics and Modulation for Robust Cerebral Microbleed Detection across T2*-GRE and SWI</p>
+              <p class="pub-meta">Tae-hee Lee, Chunjiang Cui, <span class="pub-me">Yoonseok Choi</span>, and Dong-Hyun Kim</p>
+              <p class="pub-links"><span class="pub-venue-badge">Under Review</span><span class="pub-note">Medical Image Analysis</span></p>
+            </div>
+          </li>
+        </ul>
+        <p class="pub-note" style="margin-top:1rem;">* equal contribution &middot; full list on <a href="https://scholar.google.com/citations?user=Z8jo1ZUAAAAJ" target="_blank" style="color:var(--accent);text-decoration:none;">Google Scholar</a></p>
+      </section>
 
-            <!-- About -->
-            <section id="about" class="about-section reveal">
-                <h2 class="about-heading">About Me</h2>
-                <p class="about-text">
-                    I am a Ph.D. student at <a href="https://www.yonsei.ac.kr/" target="_blank">Yonsei University</a>, advised by
-                    <a href="https://scholar.google.co.kr/citations?user=zE4cGg0AAAAJ&hl=ko&oi=ao" target="_blank">Prof. Dong-Hyun Kim</a>, in the
-                    <a href="https://kimchi.yonsei.ac.kr/default/00/01.php" target="_blank">Medical Imaging Artificial Intelligence Lab (MILAB)</a>.
-                    In 2025, I worked as a visiting student at the
-                    <a href="https://vllab.ucmerced.edu/" target="_blank">Vision and Learning Lab (VLLab), UC Merced</a>, under the supervision of
-                    <a href="https://faculty.ucmerced.edu/mhyang/" target="_blank">Prof. Ming-Hsuan Yang</a> (UC Merced &amp; Google DeepMind),
-                    broadening my research into generative modeling and image reconstruction.
-                    I continue to collaborate actively with Prof. Yang on ongoing projects.
-                </p>
-                <p class="about-text">
-                    My research focuses on <b>generative models</b> for computer vision and medical imaging, in particular diffusion and flow-based models that recover missing or degraded visual information while staying faithful to the observed data. I am interested in image super-resolution and restoration, inverse problems, efficient sampling, controllable video generation, and multimodal and vision-language learning.
-                </p>
-                <div class="about-contact">
-                    <span><i class="fas fa-map-marker-alt"></i> Seoul, Republic of Korea</span>
-                    <span><i class="fas fa-envelope"></i> <a href="mailto:yoonseokchoi@yonsei.ac.kr">yoonseokchoi@yonsei.ac.kr</a></span>
-                </div>
-                <div class="status-badge">
-                    <span class="status-dot"></span>
-                    Open to Collaborations
-                </div>
-            </section>
+      <section id="activities">
+        <div class="section-head"><span class="section-note">05</span><h2 class="section-title">Academic Activities</h2></div>
+        <p class="subhead">Conference Reviewer</p>
+        <div class="rows">
+          <div class="row"><span>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</span><span class="row-date">2026, 2027</span></div>
+          <div class="row"><span>European Conference on Computer Vision (ECCV)</span><span class="row-date">2026</span></div>
+          <div class="row"><span>IEEE/CVF International Conference on Computer Vision (ICCV)</span><span class="row-date">2025</span></div>
+          <div class="row"><span>Medical Image Computing and Computer Assisted Intervention (MICCAI)</span><span class="row-date">2025</span></div>
+        </div>
+        <p class="subhead">Journal Reviewer</p>
+        <div class="rows">
+          <div class="row"><span>International Journal of Computer Vision (IJCV)</span><span class="row-date">2026</span></div>
+        </div>
+        <p class="subhead">Patents &amp; Registrations</p>
+        <div class="rows">
+          <div class="row"><span>Apparatus and Method for Segmenting Brain Tumors from MR Images<span class="row-sub">Korean Patent 10-2867230</span></span><span class="row-date">2025</span></div>
+          <div class="row"><span>Integrated Software Platform to Visualize Brain Tumor Segmentation Masks from MR Images<span class="row-sub">Software Reg. C-2022-032255</span></span><span class="row-date">2022</span></div>
+        </div>
+      </section>
 
-            <!-- News -->
-            <section id="news" class="section">
-                <div class="section-header reveal">
-                    <h2>Latest News</h2>
-                    <div class="line"></div>
-                </div>
-                <div class="news-list stagger">
-                    <div class="news-row">
-                        <div class="news-date">Dec 2026</div>
-                        <div class="news-text">Received the <b style="color:#c05050;">President's Award</b> of the National Research Foundation of Korea (BK21 FOUR)</div>
-                    </div>
-                    <div class="news-row">
-                        <div class="news-date">Dec 2026</div>
-                        <div class="news-text">One paper (<b>"MIGS"</b>) has been accepted to <b>AAAI 2027</b>!</div>
-                    </div>
-                    <div class="news-row">
-                        <div class="news-date">Aug 2026</div>
-                        <div class="news-text">Started a strategic industry-academia project with <b>Samsung Research</b></div>
-                    </div>
-                    <div class="news-row">
-                        <div class="news-date">Jun 2026</div>
-                        <div class="news-text">Two papers (<b>"DRIFT"</b> and <b>"HALO"</b>) have been accepted to <b>ECCV 2026</b>!</div>
-                    </div>
-                    <div class="news-row">
-                        <div class="news-date">Jul 2025</div>
-                        <div class="news-text">Our MICCAI 2025 paper <b>"TESLA"</b> has been selected for an <b style="color:#c05050;">Oral presentation (top 2.2%)</b></div>
-                    </div>
-                    <div class="news-row">
-                        <div class="news-date">Jun 2025</div>
-                        <div class="news-text">One paper has been accepted to <b>MICCAI 2025</b>!</div>
-                    </div>
-                    <div class="news-row">
-                        <div class="news-date">Jan 2025</div>
-                        <div class="news-text">Visiting Student at the <b>UC Merced Vision and Learning Lab</b> supervised by <b>Prof. Ming-Hsuan Yang</b></div>
-                    </div>
-                    <div class="news-row">
-                        <div class="news-date">Jan 2025</div>
-                        <div class="news-text">Yonsei Junior Convergence Research Group <b>1st place</b></div>
-                    </div>
-                    <div class="news-row">
-                        <div class="news-date">Nov 2024</div>
-                        <div class="news-text">Our research paper got a <b style="color:#c05050;">Best Trainee Scientific Awards Poster Presentation (Gold)</b> in ICMRI 2024!</div>
-                    </div>
-                    <div class="news-row">
-                        <div class="news-date">Jun 2024</div>
-                        <div class="news-text">One paper has been accepted to <b>MICCAI 2024</b>!</div>
-                    </div>
-                    <div class="news-row">
-                        <div class="news-date">Feb 2024</div>
-                        <div class="news-text">One paper has been accepted to <b>ISMRM 2024</b> as an <b style="color:#c05050;">Oral presentation</b>!</div>
-                    </div>
-                    <div class="news-row">
-                        <div class="news-date">Oct 2023</div>
-                        <div class="news-text">One paper has been accepted to <b>Computer Methods and Programs in Biomedicine</b> (IF = 6.1)</div>
-                    </div>
-                    <div class="news-row">
-                        <div class="news-date">Mar 2023</div>
-                        <div class="news-text">Joined MILab at Yonsei University for my PhD Program</div>
-                    </div>
-                </div>
-            </section>
+      <section id="awards">
+        <div class="section-head"><span class="section-note">06</span><h2 class="section-title">Awards &amp; Honors</h2></div>
+        <ul class="awards">
+          <li><div class="award-logo"><img src="images/logos/nrf.svg" alt="National Research Foundation of Korea"></div><div class="a-main"><span class="a-name">President's Award</span> <span class="a-detail">National Research Foundation of Korea (BK21 FOUR)</span></div><span class="row-date">2026</span></li>
+          <li><div class="award-logo"><img src="images/logos/miccai.png" alt="MICCAI"></div><div class="a-main"><span class="a-name">Oral Presentation, top 2.2%</span> <span class="a-detail">MICCAI 2025</span></div><span class="row-date">2025</span></li>
+          <li><div class="award-logo"><img src="images/logos/yonsei.png" alt="Yonsei University"></div><div class="a-main"><span class="a-name">1st Place, Junior Convergence Research Group</span> <span class="a-detail">Yonsei University</span></div><span class="row-date">2025</span></li>
+          <li><div class="award-logo"><img src="images/logos/bk21.png" alt="BK21 FOUR"></div><div class="a-main"><span class="a-name">BK21 FOUR International Joint Training Fellowship</span> <span class="a-detail">12-month visit to UC Merced</span></div><span class="row-date">2024</span></li>
+          <li><div class="award-logo"><img src="images/logos/yonsei.png" alt="Yonsei University"></div><div class="a-main"><span class="a-name">3rd Place, Junior Convergence Research Group</span> <span class="a-detail">Yonsei University</span></div><span class="row-date">2023</span></li>
+          <li><div class="award-logo"><i class="fas fa-trophy"></i></div><div class="a-main"><span class="a-name">2nd Place, Medical Image Processing Contest</span> <span class="a-detail">with Rayence</span></div><span class="row-date">2022</span></li>
+        </ul>
+      </section>
 
-            <!-- Experience -->
-            <section id="experience" class="section">
-                <div class="section-header reveal">
-                    <h2>Research Experience</h2>
-                    <div class="line"></div>
-                </div>
+      <footer>
+        <span>&copy; <span id="year"></span> Yoonseok Choi &middot; Yonsei University</span>
+        <span>Seoul &middot; 37.5665&deg;N 126.9388&deg;E</span>
+      </footer>
+    </main>
+  </div>
 
-                <div class="timeline stagger">
-                    <div class="timeline-item">
-                        <div class="timeline-date">Aug 2026 – Aug 2027</div>
-                        <div class="timeline-org">Strategic Industry-Academia Project with Samsung Research</div>
-                        <div class="timeline-role">Student Researcher, Yonsei University</div>
-                        <div class="timeline-detail">In collaboration with the Visual Technology Team, Samsung Research</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">Mar 2023 – Present</div>
-                        <div class="timeline-org">Yonsei University, Seoul</div>
-                        <div class="timeline-role">Ph.D. Student Researcher, Medical Imaging AI Lab (MILAB)</div>
-                        <div class="timeline-detail">Advisor: <a href="https://scholar.google.co.kr/citations?user=zE4cGg0AAAAJ&hl=ko&oi=ao" target="_blank">Prof. Dong-Hyun Kim</a></div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">Feb 2025 – Jan 2026</div>
-                        <div class="timeline-org">University of California at Merced, USA</div>
-                        <div class="timeline-role">Visiting Student Researcher, Vision and Learning Lab</div>
-                        <div class="timeline-detail">Advisor: <a href="https://faculty.ucmerced.edu/mhyang/" target="_blank">Prof. Ming-Hsuan Yang</a></div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">Mar 2021 – Feb 2023</div>
-                        <div class="timeline-org">Yonsei University, Seoul</div>
-                        <div class="timeline-role">M.S. Student Researcher, Medical Imaging AI Lab (MILAB)</div>
-                        <div class="timeline-detail">Advisor: Prof. Dong-Hyun Kim</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">Jul 2020 – Feb 2021</div>
-                        <div class="timeline-org">Yonsei University, Seoul</div>
-                        <div class="timeline-role">Undergraduate Research Intern, Medical Imaging AI Lab (MILAB)</div>
-                        <div class="timeline-detail">Advisor: Prof. Dong-Hyun Kim</div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">Mar 2019 – Dec 2019</div>
-                        <div class="timeline-org">Yonsei University, Wonju</div>
-                        <div class="timeline-role">Undergraduate Research Intern, Signal Processing Lab</div>
-                        <div class="timeline-detail">Advisor: Prof. Young-Ro Yoon</div>
-                    </div>
-                </div>
-            </section>
+  <script>
+    (function () {
+      // theme
+      var root = document.documentElement;
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', t);
+        localStorage.setItem('yc-theme', t);
+      });
 
-            <!-- Publications -->
-            <section id="publications" class="section">
-                <div class="section-header reveal">
-                    <h2>Selected Publications</h2>
-                    <div class="line"></div>
-                </div>
+      // footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
 
-                <div class="filter-tabs reveal">
-                    <button class="filter-tab active" data-filter="all">All</button>
-                    <button class="filter-tab" data-filter="aaai">AAAI</button>
-                    <button class="filter-tab" data-filter="eccv">ECCV</button>
-                    <button class="filter-tab" data-filter="miccai">MICCAI</button>
-                    <button class="filter-tab" data-filter="review">Under Review</button>
-                    <button class="filter-tab" data-filter="journal">Journal</button>
-                </div>
+      // typing animation
+      var phrases = ['Generative Models', 'Super-Resolution & Restoration', 'Video Generation', 'Vision-Language Models', 'Medical Imaging'];
+      var el = document.querySelector('.typed');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (el && !reduce) {
+        var p = 0, c = phrases[0].length, del = true;
+        function tick() {
+          var word = phrases[p];
+          c += del ? -1 : 1;
+          el.textContent = word.slice(0, c);
+          var wait = del ? 40 : 75;
+          if (!del && c === word.length) { del = true; wait = 1800; }
+          else if (del && c === 0) { del = false; p = (p + 1) % phrases.length; wait = 300; }
+          setTimeout(tick, wait);
+        }
+        setTimeout(tick, 1800); // hold the first phrase before the loop starts
+      }
 
-                <div class="pub-grid stagger">
+      // news toggle
+      var list = document.getElementById('news-list'), more = document.getElementById('news-more');
+      var total = list.children.length;
+      more.addEventListener('click', function () {
+        var open = list.classList.toggle('expanded');
+        more.textContent = open ? 'Show fewer' : 'Show all ' + total + ' updates';
+      });
 
-                    <!-- MIGS -->
-                    <article class="pub-card" data-venue="aaai">
-                        <img src="papers/images/thumbs/migs.jpg" alt="MIGS" class="pub-card-img">
-                        <div class="pub-card-body">
-                            <h3>MIGS: Moving-Image-Guided Synthesis for Robust Multi-Sequence MRI Alignment under Acquisition Mismatch and Image Corruptions</h3>
-                            <div class="pub-venue">
-                                <span class="pub-venue-tag">AAAI 2027</span>
-                            </div>
-                            <div class="pub-authors">Daniel Kim, <span class="me">Yoonseok Choi</span>, Dong-Hyun Kim, and Kanghyun Ryu</div>
-                            <div class="pub-links">
-                                <!-- TODO: add project page URL as href when ready -->
-                                <a class="pub-link" title="Project page coming soon"><i class="fas fa-globe"></i> Project</a>
-                            </div>
-                        </div>
-                    </article>
+      // publication filters
+      var pubs = document.querySelectorAll('#pub-list .pub');
+      document.querySelectorAll('.ctrl-btn[data-filter]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.ctrl-btn[data-filter]').forEach(function (x) { x.classList.remove('active'); });
+          b.classList.add('active');
+          var f = b.dataset.filter;
+          pubs.forEach(function (pub) {
+            var show = f === 'all' || pub.dataset.first === '1';
+            pub.classList.toggle('hidden', !show);
+          });
+        });
+      });
+      var fig = document.getElementById('fig-toggle');
+      fig.addEventListener('click', function () {
+        var on = document.getElementById('pub-list').classList.toggle('show-figures');
+        fig.classList.toggle('active', on);
+        fig.setAttribute('aria-pressed', String(on));
+        fig.textContent = 'Figures: ' + (on ? 'On' : 'Off');
+      });
 
-                    <!-- DRIFT -->
-                    <article class="pub-card" data-venue="eccv">
-                        <img src="papers/images/thumbs/drift.jpg" alt="DRIFT" class="pub-card-img">
-                        <div class="pub-card-body">
-                            <h3>DRIFT: Difficulty-aware Rectified Flows for Through-plane MRI Super-Resolution</h3>
-                            <div class="pub-venue">
-                                <span class="pub-venue-tag">ECCV 2026</span>
-                            </div>
-                            <div class="pub-authors"><span class="me">Yoonseok Choi</span>, Eun-Gyu Ha, Daniel Kim, Mohammed A. Al-masni, Ming-Hsuan Yang, and Dong-Hyun Kim</div>
-                            <div class="pub-links">
-                                <a href="https://yoonseokchoi-ai.github.io/drift-eccv2026/" class="pub-link"><i class="fas fa-globe"></i> Project</a>
-                            </div>
-                        </div>
-                    </article>
+      // reading progress
+      var bar = document.querySelector('.progress');
+      function onScroll() {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
 
-                    <!-- Halo -->
-                    <article class="pub-card" data-venue="eccv">
-                        <img src="papers/images/thumbs/halo.jpg" alt="Halo" class="pub-card-img">
-                        <div class="pub-card-body">
-                            <h3>Controlling Motion Transfer in Diffusion Transformers via Attention Heads</h3>
-                            <div class="pub-venue">
-                                <span class="pub-venue-tag">ECCV 2026</span>
-                            </div>
-                            <div class="pub-authors">Sunyoung Jung*, Jiwoo Park*, <span class="me">Yoonseok Choi</span>, Kyobin Choo, Ming-Hsuan Yang, and Seong Jae Hwang</div>
-                            <div class="pub-links">
-                                <a href="https://sunyj-hxppy.github.io/halo/" class="pub-link"><i class="fas fa-globe"></i> Project</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- TESLA -->
-                    <article class="pub-card" data-venue="miccai">
-                        <img src="papers/images/thumbs/miccai2025.jpg" alt="TESLA" class="pub-card-img">
-                        <div class="pub-card-body">
-                            <h3>TESLA: Test-time Reference-free Through-plane Super-resolution for Multi-contrast Brain MRI</h3>
-                            <div class="pub-venue">
-                                <span class="pub-venue-tag">MICCAI 2025</span>
-                                <span class="pub-venue-tag highlight">Oral (Top 2.2%)</span>
-                            </div>
-                            <div class="pub-authors"><span class="me">Yoonseok Choi</span>, Sunyoung Jung, Mohammed A. Al-masni, Ming-Hsuan Yang, and Dong-Hyun Kim</div>
-                            <div class="pub-links">
-                                <a href="https://papers.miccai.org/miccai-2025/paper/0343_paper.pdf" class="pub-link"><i class="fas fa-file-pdf"></i> PDF</a>
-                                <a href="https://yonsei-milab.github.io/tesla-miccai2025-webpage/" class="pub-link"><i class="fas fa-globe"></i> Project</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- MICCAI 2024 -->
-                    <article class="pub-card" data-venue="miccai">
-                        <img src="papers/images/thumbs/miccai2024.jpg" alt="MICCAI 2024" class="pub-card-img">
-                        <div class="pub-card-body">
-                            <h3>Deformation-Aware Segmentation Network Robust to Motion Artifacts for Brain Tissue Segmentation using Disentanglement Learning</h3>
-                            <div class="pub-venue">
-                                <span class="pub-venue-tag">MICCAI 2024</span>
-                            </div>
-                            <div class="pub-authors">Sunyoung Jung, <span class="me">Yoonseok Choi</span>, Mohammed A. Al-masni, Minyoung Jung, and Dong-hyun Kim</div>
-                            <div class="pub-links">
-                                <a href="https://link.springer.com/chapter/10.1007/978-3-031-72114-4_21" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-                                <a href="https://github.com/SunYJ-hxppy/Multi-Net" class="pub-link"><i class="fab fa-github"></i> Code</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- CMPB -->
-                    <article class="pub-card" data-venue="journal">
-                        <img src="papers/images/thumbs/cmpb.jpg" alt="CMPB" class="pub-card-img">
-                        <div class="pub-card-body">
-                            <h3>A single stage knowledge distillation network for brain tumor segmentation on limited MR image modalities</h3>
-                            <div class="pub-venue">
-                                <span class="pub-venue-tag">CMPB</span>
-                                <span style="font-size:0.78rem;color:var(--text-muted)">IF 6.1</span>
-                            </div>
-                            <div class="pub-authors"><span class="me">Yoonseok Choi</span>, Mohammed A. Al-masni, Kyu-Jin Jung, Roh-Eul Yoo, Seong-Yeong Lee, and Dong-Hyun Kim</div>
-                            <div class="pub-links">
-                                <a href="https://www.sciencedirect.com/science/article/pii/S0169260723003097#fig0003" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Under Review -->
-                    <article class="pub-card no-img" data-venue="review">
-                        <div class="pub-card-body">
-                            <h3>Regress What Is Measured, Generate What Is Not: Faithful Arbitrary-Scale Through-Plane MRI Super-Resolution</h3>
-                            <div class="pub-venue">
-                                <span class="pub-venue-tag">Under Review</span>
-                            </div>
-                            <div class="pub-authors"><span class="me">Yoonseok Choi</span>, Al-Fakih Abdulkhalek, Ming-Hsuan Yang, Changmin Ryu, Daseul Park, Tae Hoon Roh, and Dong-Hyun Kim</div>
-                        </div>
-                    </article>
-
-                    <article class="pub-card no-img" data-venue="review">
-                        <div class="pub-card-body">
-                            <h3>MYLO: An Event-Time World Model of Infant Myelination from Cross-Sectional MRI</h3>
-                            <div class="pub-venue">
-                                <span class="pub-venue-tag">Under Review</span>
-                            </div>
-                            <div class="pub-authors">Changmin Ryu, <span class="me">Yoonseok Choi</span>, Daniel Kim, Seung Yeon Seo, Na-Young Shin, and Dong-Hyun Kim</div>
-                        </div>
-                    </article>
-
-                    <article class="pub-card no-img" data-venue="review">
-                        <div class="pub-card-body">
-                            <h3>AnGAS: Anatomy-Guided and Appearance-Supervised Learning for Medical Image Segmentation</h3>
-                            <div class="pub-venue">
-                                <span class="pub-venue-tag">Under Review</span>
-                            </div>
-                            <div class="pub-authors">Eun-Gyu Ha, Hyung Jun Park, Hong-Seon Lee, Soo-Hyun Kim, <span class="me">Yoonseok Choi</span>, and Dong-Hyun Kim</div>
-                        </div>
-                    </article>
-
-                    <article class="pub-card no-img" data-venue="review">
-                        <div class="pub-card-body">
-                            <h3>Parcellation-driven Regional Intensity Statistics and Modulation for Robust Cerebral Microbleed Detection across T2*-GRE and SWI</h3>
-                            <div class="pub-venue">
-                                <span class="pub-venue-tag">Under Review</span>
-                                <span style="font-size:0.78rem;color:var(--text-muted)">Medical Image Analysis</span>
-                            </div>
-                            <div class="pub-authors">Tae-hee Lee, Chunjiang Cui, <span class="me">Yoonseok Choi</span>, and Dong-Hyun Kim</div>
-                        </div>
-                    </article>
-
-                </div>
-            </section>
-
-            <!-- Academic Activities -->
-            <section id="activities" class="section">
-                <div class="section-header reveal">
-                    <h2>Academic Activities</h2>
-                    <div class="line"></div>
-                </div>
-
-                <div class="service-grid stagger">
-                    <div class="service-block">
-                        <h3 class="service-category">Conference Reviewer</h3>
-                        <div class="service-table">
-                            <div class="service-row">
-                                <span class="service-name">CVPR</span>
-                                <span class="service-years">2026, 2027</span>
-                            </div>
-                            <div class="service-row">
-                                <span class="service-name">ECCV</span>
-                                <span class="service-years">2026</span>
-                            </div>
-                            <div class="service-row">
-                                <span class="service-name">MICCAI</span>
-                                <span class="service-years">2025</span>
-                            </div>
-                            <div class="service-row">
-                                <span class="service-name">ICCV</span>
-                                <span class="service-years">2025</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="service-block">
-                        <h3 class="service-category">Journal Reviewer</h3>
-                        <div class="service-table">
-                            <div class="service-row">
-                                <span class="service-name">IJCV</span>
-                                <span class="service-years">2026</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="service-block">
-                        <h3 class="service-category">Patents &amp; Registrations</h3>
-                        <div class="service-table">
-                            <div class="service-row wide" style="grid-template-columns:1fr auto;">
-                                <span class="service-name" style="font-weight:600;color:var(--text-primary);letter-spacing:0;">Apparatus and Method for Segmenting Brain Tumors from MR Images <span class="service-note" style="margin-left:6px;font-weight:400;font-size:0.78rem;color:var(--text-muted);">Korean Patent 10-2867230</span></span>
-                                <span class="service-years">2025</span>
-                            </div>
-                            <div class="service-row wide" style="grid-template-columns:1fr auto;">
-                                <span class="service-name" style="font-weight:600;color:var(--text-primary);letter-spacing:0;">Integrated Software Platform to Visualize Brain Tumor Segmentation Masks from MR Images <span class="service-note" style="margin-left:6px;font-weight:400;font-size:0.78rem;color:var(--text-muted);">Software Reg. C-2022-032255</span></span>
-                                <span class="service-years">2022</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Awards -->
-            <section id="awards" class="section">
-                <div class="section-header reveal">
-                    <h2>Awards &amp; Honors</h2>
-                    <div class="line"></div>
-                </div>
-
-                <div class="awards-list stagger">
-                    <div class="award-pill">
-                        <img class="award-logo" src="images/logos/nrf.svg" alt="National Research Foundation of Korea" style="width:64px;height:34px;object-fit:contain;flex-shrink:0;background:#fff;border-radius:6px;padding:3px;">
-                        <span class="award-name">President's Award, National Research Foundation of Korea (BK21 FOUR)</span>
-                        <span class="award-detail">2026</span>
-                    </div>
-                    <div class="award-pill">
-                        <img class="award-logo" src="images/logos/miccai.png" alt="MICCAI" style="width:64px;height:34px;object-fit:contain;flex-shrink:0;background:#fff;border-radius:6px;padding:3px;">
-                        <span class="award-name">Oral Presentation (top 2.2%), MICCAI 2025</span>
-                        <span class="award-detail">2025</span>
-                    </div>
-                    <div class="award-pill">
-                        <img class="award-logo" src="images/logos/yonsei.png" alt="Yonsei University" style="width:64px;height:34px;object-fit:contain;flex-shrink:0;background:#fff;border-radius:6px;padding:3px;">
-                        <span class="award-name">Junior Convergence Research Group, Yonsei University (1st place)</span>
-                        <span class="award-detail">2025</span>
-                    </div>
-                    <div class="award-pill">
-                        <img class="award-logo" src="images/logos/bk21.png" alt="BK21 FOUR" style="width:64px;height:34px;object-fit:contain;flex-shrink:0;background:#fff;border-radius:6px;padding:3px;">
-                        <span class="award-name">BK21 FOUR Outstanding Graduate Students' International Joint Training (12 months, UC Merced)</span>
-                        <span class="award-detail">2024</span>
-                    </div>
-                    <div class="award-pill">
-                        <img class="award-logo" src="images/logos/yonsei.png" alt="Yonsei University" style="width:64px;height:34px;object-fit:contain;flex-shrink:0;background:#fff;border-radius:6px;padding:3px;">
-                        <span class="award-name">Junior Convergence Research Group, Yonsei University (3rd place)</span>
-                        <span class="award-detail">2023</span>
-                    </div>
-                    <div class="award-pill">
-                        <span class="award-logo" style="width:64px;height:34px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;color:#c9a227;font-size:1.1rem;"><i class="fas fa-trophy"></i></span>
-                        <span class="award-name">Medical Image Processing Contest with Rayence (2nd place)</span>
-                        <span class="award-detail">2022</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Footer -->
-            <footer id="contact">
-                <div class="footer-grid">
-                    <div>
-                        <div class="footer-brand">YC.</div>
-                        <div class="footer-copy">&copy; <span id="footer-year"></span> Yoonseok Choi.</div>
-                    </div>
-                    <div class="footer-contact">
-                        C218, Engineering Hall 3<br>
-                        Yonsei University, Seoul, Republic of Korea<br>
-                        <a href="mailto:yoonseokchoi@yonsei.ac.kr">yoonseokchoi@yonsei.ac.kr</a>
-                    </div>
-                </div>
-            </footer>
-
-        </main>
-
-    </div>
-
-    <!-- Back to Top -->
-    <button class="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- JavaScript -->
-    <script src="./js/main.js"></script>
-
+      // active nav link
+      var links = document.querySelectorAll('.side-nav a');
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      document.querySelectorAll('main section').forEach(function (s) { spy.observe(s); });
+    })();
+  </script>
 </body>
-
 </html>
