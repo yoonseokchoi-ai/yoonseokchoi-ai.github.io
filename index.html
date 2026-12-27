@@ -93,11 +93,9 @@
       gap: 1.05rem;
     }
     .avatar {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 18%;
+      width: 176px;
+      height: auto;               /* keep the photo's own aspect ratio: nothing is cropped */
+      border-radius: 12px;
       flex: none;
       border: 1px solid color-mix(in srgb, var(--brass) 25%, var(--rule));
       box-shadow: 0 0 0 4px var(--paper), 0 0 0 5.5px var(--brass);
@@ -534,7 +532,7 @@
         align-items: center;
         gap: 1rem 1.5rem;
       }
-      .avatar { width: 88px; height: 88px; }
+      .avatar { width: 112px; }
       .side-id { flex: 1; min-width: 190px; }
       .side-nav, .side-links {
         flex-direction: row;
